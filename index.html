@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Core Git Commands Demonstration</title>
+    <style>
+        body { font-family: Arial, sans-serif; line-height: 1.6; }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th, td { border: 1px solid #ddd; padding: 12px; text-align: left; }
+        th { background-color: #f2f2f2; }
+        code { background-color: #eee; padding: 2px 4px; border-radius: 3px; font-family: monospace; }
+        h1 { color: #333; }
+    </style>
+</head>
+<body>
+
+    <h1>Question 13 – Demonstrating Core Git Commands</h1>
+    <p>The following table outlines the Git commands required to perform each step in the student portal project workflow.</p>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Step</th>
+                <th>Description</th>
+                <th>Git Command(s)</th>
+                <th>Notes</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>1.</td>
+                <td>Initialize a Git repository.</td>
+                <td><code>git init</code></td>
+                <td>Creates the hidden <code>.git</code> directory.</td>
+            </tr>
+            <tr>
+                <td>2.</td>
+                <td>Add files to staging.</td>
+                <td><code>touch index.html app.js style.css</code><br><code>git add .</code></td>
+                <td>First, create some files, then add them to the staging area.</td>
+            </tr>
+            <tr>
+                <td>3.</td>
+                <td>Commit changes with a message.</td>
+                <td><code>git commit -m "Initial commit"</code></td>
+                <td>Saves the staged changes to the repository history.</td>
+            </tr>
+            <tr>
+                <td>4.</td>
+                <td>Create a branch <code>feature-login</code>.</td>
+                <td><code>git branch feature-login</code></td>
+                <td>Creates a new branch pointing to the current commit.</td>
+            </tr>
+            <tr>
+                <td>5.</td>
+                <td>Make a small change in <code>app.js</code> and commit in the branch.</td>
+                <td><code>git checkout feature-login</code><br><em>(Edit app.js)</em><br><code>git add app.js</code><br><code>git commit -m "Add login functionality"</code></td>
+                <td>Must switch to the branch first.</td>
+            </tr>
+            <tr>
+                <td>6.</td>
+                <td>Switch back to <code>main</code>.</td>
+                <td><code>git checkout main</code></td>
+                <td>Moves the <code>HEAD</code> pointer back to the <code>main</code> branch.</td>
+            </tr>
+            <tr>
+                <td>7.</td>
+                <td>Change <code>style.css</code> and commit.</td>
+                <td><em>(Edit style.css)</em><br><code>git add style.css</code><br><code>git commit -m "Update main stylesheet"</code></td>
+                <td>Creates a separate commit on the <code>main</code> branch.</td>
+            </tr>
+            <tr>
+                <td>8.</td>
+                <td>Merge <code>feature-login</code> into <code>main</code>.</td>
+                <td><code>git merge feature-login</code></td>
+                <td>Integrates the changes from <code>feature-login</code> into <code>main</code>.</td>
+            </tr>
+            <tr>
+                <td>9.</td>
+                <td>Handle merge conflicts.</td>
+                <td><em>(Manually resolve conflicts)</em><br><code>git add &lt;conflicted-file(s)&gt;</code><br><code>git commit -m "Resolve merge conflict"</code></td>
+                <td>Only if conflicts occur during the merge.</td>
+            </tr>
+            <tr>
+                <td>10.</td>
+                <td>Use <code>git diff</code> to view changes.</td>
+                <td><code>git diff</code><br>or<br><code>git diff main feature-login</code></td>
+                <td>Shows uncommitted changes or differences between branches/commits.</td>
+            </tr>
+            <tr>
+                <td>11.</td>
+                <td>Undo changes using <code>git reset</code> and <code>git checkout</code>.</td>
+                <td><code>git reset HEAD^ --soft</code><br><code>git checkout -- index.html</code></td>
+                <td><code>reset</code> for un-committing; <code>checkout</code> for discarding working directory changes.</td>
+            </tr>
+            <tr>
+                <td>12.</td>
+                <td>Tag the latest commit as <code>v1.0</code>.</td>
+                <td><code>git tag -a v1.0 -m "Release version 1.0"</code></td>
+                <td>Creates an annotated tag on the most recent commit.</td>
+            </tr>
+        </tbody>
+    </table>
+
+</body>
+</html>
