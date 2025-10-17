@@ -1,0 +1,32 @@
+# Simple To-Do List App
+
+tasks = []
+
+def show_tasks():
+    if not tasks:
+        print("No tasks yet!")
+    else:
+        print("\nYour Tasks:")
+        for i, task in enumerate(tasks, start=1):
+            print(f"{i}. {task}")
+    print()
+
+def add_task():
+    task = input("Enter a new task: ")
+    tasks.append(task)
+    print(f"Task '{task}' added!\n")
+
+def remove_task():
+    show_tasks()
+    if tasks:
+        try:
+            task_no = int(input("Enter task number to remove: "))
+            removed = tasks.pop(task_no - 1)
+            print(f"Task '{removed}' removed!\n")
+        except (ValueError, IndexError):
+            print("Invalid task number!\n")
+
+def main():
+    while True:
+        print("=== To-Do List App ===")
+        print("1. Show Tasks")
